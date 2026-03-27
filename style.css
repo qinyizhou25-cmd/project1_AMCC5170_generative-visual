@@ -1,0 +1,112 @@
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: #000;
+  overflow: hidden;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+}
+
+/* 全屏 WebGL 画布 */
+#gl {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ui {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.panel {
+  width: min(860px, 88vw);
+  height: min(320px, 54vh);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  padding: 14px;
+  pointer-events: auto;
+  display: flex;
+}
+
+.panelInner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.hint {
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.75);
+  user-select: none;
+}
+
+.controls {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+button {
+  cursor: pointer;
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  color: rgba(255, 255, 255, 0.92);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  transition: transform 120ms ease, background 120ms ease;
+}
+
+button:hover {
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-1px);
+}
+
+.status {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 13px;
+  user-select: none;
+}
+
+/* 输入捕获：完全透明，但保留 caret/选择行为不依赖 DOM 显示（显示由 WebGL 纹理完成） */
+.inputCapture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  resize: none;
+  border: none;
+  outline: none;
+  color: transparent;
+  background: transparent;
+  font-size: 18px;
+  caret-color: transparent;
+}
+
+.hidden {
+  display: none;
+}
+

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>雨天打字 · 蒸发</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <canvas id="gl" aria-label="雨天背景与蒸发效果"></canvas>
+
+    <div class="ui">
+      <div id="panel" class="panel" role="group" aria-label="打字面板">
+        <div class="panelInner">
+          <div class="hint">在雨里写字：`Enter` 换行/输入，点击 `Release` 释放蒸发。</div>
+          <div class="controls">
+            <button id="releaseBtn" type="button">Release</button>
+            <div class="status" id="status"></div>
+          </div>
+        </div>
+
+        <!-- 仅用于捕获键盘输入；文字显示由 WebGL 纹理完成 -->
+        <textarea
+          id="input"
+          class="inputCapture"
+          spellcheck="false"
+          autocomplete="off"
+          autocapitalize="off"
+          autocorrect="off"
+          rows="4"
+        ></textarea>
+      </div>
+    </div>
+
+    <video
+      id="evapVideo"
+      class="hidden"
+      muted
+      loop
+      playsinline
+      preload="auto"
+      src="../disappear.mp4"
+    ></video>
+
+    <script src="./main.js" type="module"></script>
+  </body>
+</html>
+
